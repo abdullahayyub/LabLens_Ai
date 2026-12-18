@@ -1,0 +1,35 @@
+{
+  "id": "case-09",
+  "category": "Missing reference ranges (Rule #3)",
+  "reportDate": "2026-09-21",
+  "labName": "Quetta Town Clinic Slip",
+  "tests": [
+    {
+      "name": "Hemoglobin",
+      "value": 12.1,
+      "unit": "g/dL",
+      "refLow": null,
+      "refHigh": null,
+      "rawRangeText": "",
+      "printedCritical": false
+    },
+    {
+      "name": "Random Blood Sugar",
+      "value": 162,
+      "unit": "mg/dL",
+      "refLow": null,
+      "refHigh": null,
+      "rawRangeText": "",
+      "printedCritical": false
+    },
+    {
+      "name": "Serum Creatinine",
+      "value": 0.9,
+      "unit": "mg/dL",
+      "refLow": null,
+      "refHigh": null,
+      "rawRangeText": "",
+      "printedCritical": false
+    }
+  ]
+}

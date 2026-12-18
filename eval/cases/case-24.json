@@ -1,0 +1,35 @@
+{
+  "id": "case-24",
+  "category": "Kidney eGFR + Chloride + BUN",
+  "reportDate": "2026-10-08",
+  "labName": "National Renal Synthetic Lab",
+  "tests": [
+    {
+      "name": "eGFR",
+      "value": 78,
+      "unit": "mL/min",
+      "refLow": 60,
+      "refHigh": null,
+      "rawRangeText": ">= 60",
+      "printedCritical": false
+    },
+    {
+      "name": "BUN",
+      "value": 19,
+      "unit": "mg/dL",
+      "refLow": 7,
+      "refHigh": 20,
+      "rawRangeText": "7 - 20",
+      "printedCritical": false
+    },
+    {
+      "name": "Chloride",
+      "value": 102,
+      "unit": "mEq/L",
+      "refLow": 98,
+      "refHigh": 107,
+      "rawRangeText": "98 - 107",
+      "printedCritical": false
+    }
+  ]
+}

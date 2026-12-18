@@ -1,0 +1,35 @@
+{
+  "id": "case-20",
+  "category": "Boundary exact values",
+  "reportDate": "2026-10-22",
+  "labName": "Precision Synthetic Lab",
+  "tests": [
+    {
+      "name": "Hemoglobin",
+      "value": 13,
+      "unit": "g/dL",
+      "refLow": 13,
+      "refHigh": 17,
+      "rawRangeText": "13.0 - 17.0",
+      "printedCritical": false
+    },
+    {
+      "name": "HbA1c",
+      "value": 5.6,
+      "unit": "%",
+      "refLow": 4,
+      "refHigh": 5.6,
+      "rawRangeText": "4.0 - 5.6",
+      "printedCritical": false
+    },
+    {
+      "name": "Potassium",
+      "value": 5.1,
+      "unit": "mEq/L",
+      "refLow": 3.5,
+      "refHigh": 5.1,
+      "rawRangeText": "3.5 - 5.1",
+      "printedCritical": false
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "case-13",
+  "category": "Bilingual Urdu header + Diabetes",
+  "reportDate": "2026-10-29",
+  "labName": "Madina Synthetic Pathology",
+  "tests": [
+    {
+      "name": "Glycated Hemoglobin",
+      "value": 7.4,
+      "unit": "%",
+      "refLow": 4,
+      "refHigh": 5.6,
+      "rawRangeText": "4.0 - 5.6",
+      "printedCritical": false
+    },
+    {
+      "name": "Fasting Glucose",
+      "value": 152,
+      "unit": "mg/dL",
+      "refLow": 70,
+      "refHigh": 99,
+      "rawRangeText": "70 - 99",
+      "printedCritical": false
+    },
+    {
+      "name": "Triglycerides",
+      "value": 210,
+      "unit": "mg/dL",
+      "refLow": null,
+      "refHigh": 150,
+      "rawRangeText": "< 150",
+      "printedCritical": false
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "case-08",
+  "category": "Vitamins & Ferritin",
+  "reportDate": "2026-10-18",
+  "labName": "Multan Synthetic Pathology",
+  "tests": [
+    {
+      "name": "25-OH Vitamin D",
+      "value": 16.4,
+      "unit": "ng/mL",
+      "refLow": 30,
+      "refHigh": 100,
+      "rawRangeText": "30.0 - 100.0",
+      "printedCritical": false
+    },
+    {
+      "name": "Vitamin B12",
+      "value": 280,
+      "unit": "pg/mL",
+      "refLow": 200,
+      "refHigh": 900,
+      "rawRangeText": "200 - 900",
+      "printedCritical": false
+    },
+    {
+      "name": "Serum Ferritin",
+      "value": 24,
+      "unit": "ng/mL",
+      "refLow": 30,
+      "refHigh": 300,
+      "rawRangeText": "30 - 300",
+      "printedCritical": false
+    }
+  ]
+}

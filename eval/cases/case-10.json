@@ -1,0 +1,35 @@
+{
+  "id": "case-10",
+  "category": "Printed CRITICAL value + >50% outlier",
+  "reportDate": "2026-11-03",
+  "labName": "City Emergency Synthetic Lab",
+  "tests": [
+    {
+      "name": "Potassium",
+      "value": 7.4,
+      "unit": "mEq/L",
+      "refLow": 3.5,
+      "refHigh": 5.1,
+      "rawRangeText": "3.5 - 5.1",
+      "printedCritical": true
+    },
+    {
+      "name": "Fasting Glucose",
+      "value": 310,
+      "unit": "mg/dL",
+      "refLow": 70,
+      "refHigh": 99,
+      "rawRangeText": "70 - 99",
+      "printedCritical": true
+    },
+    {
+      "name": "Hemoglobin",
+      "value": 13.4,
+      "unit": "g/dL",
+      "refLow": 13,
+      "refHigh": 17,
+      "rawRangeText": "13.0 - 17.0",
+      "printedCritical": false
+    }
+  ]
+}

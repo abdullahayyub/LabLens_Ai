@@ -1,0 +1,44 @@
+{
+  "id": "case-05",
+  "category": "LFT with Up-to upper bound",
+  "reportDate": "2026-08-25",
+  "labName": "Capital Health Synthetic Lab",
+  "tests": [
+    {
+      "name": "Total Bilirubin",
+      "value": 0.9,
+      "unit": "mg/dL",
+      "refLow": 0.2,
+      "refHigh": 1.2,
+      "rawRangeText": "0.2 - 1.2",
+      "printedCritical": false
+    },
+    {
+      "name": "ALT (SGPT)",
+      "value": 64,
+      "unit": "U/L",
+      "refLow": null,
+      "refHigh": 41,
+      "rawRangeText": "Up to 41",
+      "printedCritical": false
+    },
+    {
+      "name": "AST (SGOT)",
+      "value": 48,
+      "unit": "U/L",
+      "refLow": null,
+      "refHigh": 40,
+      "rawRangeText": "Up to 40",
+      "printedCritical": false
+    },
+    {
+      "name": "Alkaline Phosphatase",
+      "value": 105,
+      "unit": "U/L",
+      "refLow": 40,
+      "refHigh": 130,
+      "rawRangeText": "40 - 130",
+      "printedCritical": false
+    }
+  ]
+}

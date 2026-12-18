@@ -1,0 +1,26 @@
+{
+  "id": "case-04",
+  "category": "HbA1c + Fasting Glucose clean",
+  "reportDate": "2026-10-01",
+  "labName": "Karachi Metro Diagnostics",
+  "tests": [
+    {
+      "name": "HbA1c",
+      "value": 6.9,
+      "unit": "%",
+      "refLow": 4,
+      "refHigh": 5.6,
+      "rawRangeText": "4.0 - 5.6",
+      "printedCritical": false
+    },
+    {
+      "name": "Fasting Blood Sugar",
+      "value": 134,
+      "unit": "mg/dL",
+      "refLow": 70,
+      "refHigh": 99,
+      "rawRangeText": "70 - 99",
+      "printedCritical": false
+    }
+  ]
+}

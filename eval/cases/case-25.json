@@ -1,0 +1,35 @@
+{
+  "id": "case-25",
+  "category": "Low-contrast warm photo + Bilirubin fractions",
+  "reportDate": "2026-11-22",
+  "labName": "Jhelum Valley Diagnostics",
+  "tests": [
+    {
+      "name": "Direct Bilirubin",
+      "value": 0.4,
+      "unit": "mg/dL",
+      "refLow": 0,
+      "refHigh": 0.3,
+      "rawRangeText": "0.0 - 0.3",
+      "printedCritical": false
+    },
+    {
+      "name": "Indirect Bilirubin",
+      "value": 0.8,
+      "unit": "mg/dL",
+      "refLow": 0.2,
+      "refHigh": 0.9,
+      "rawRangeText": "0.2 - 0.9",
+      "printedCritical": false
+    },
+    {
+      "name": "ALT (SGPT)",
+      "value": 49,
+      "unit": "U/L",
+      "refLow": null,
+      "refHigh": 41,
+      "rawRangeText": "< 41",
+      "printedCritical": false
+    }
+  ]
+}

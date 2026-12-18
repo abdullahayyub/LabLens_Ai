@@ -1,0 +1,44 @@
+{
+  "id": "case-01",
+  "category": "CBC clean boxed",
+  "reportDate": "2026-08-12",
+  "labName": "Indus Synthetic Diagnostics",
+  "tests": [
+    {
+      "name": "Hemoglobin",
+      "value": 14.2,
+      "unit": "g/dL",
+      "refLow": 13,
+      "refHigh": 17,
+      "rawRangeText": "13.0 - 17.0",
+      "printedCritical": false
+    },
+    {
+      "name": "WBC Count",
+      "value": 7.4,
+      "unit": "10^9/L",
+      "refLow": 4,
+      "refHigh": 11,
+      "rawRangeText": "4.0 - 11.0",
+      "printedCritical": false
+    },
+    {
+      "name": "Platelets",
+      "value": 245000,
+      "unit": "/cmm",
+      "refLow": 150000,
+      "refHigh": 450000,
+      "rawRangeText": "150,000 - 450,000",
+      "printedCritical": false
+    },
+    {
+      "name": "MCV",
+      "value": 88.5,
+      "unit": "fL",
+      "refLow": 80,
+      "refHigh": 100,
+      "rawRangeText": "80.0 - 100.0",
+      "printedCritical": false
+    }
+  ]
+}

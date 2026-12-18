@@ -1,0 +1,35 @@
+{
+  "id": "case-14",
+  "category": "Blurry phone photo (mild Gaussian blur)",
+  "reportDate": "2026-09-09",
+  "labName": "Sialkot Diagnostics Lab",
+  "tests": [
+    {
+      "name": "Serum Creatinine",
+      "value": 1.45,
+      "unit": "mg/dL",
+      "refLow": 0.7,
+      "refHigh": 1.3,
+      "rawRangeText": "0.7 - 1.3",
+      "printedCritical": false
+    },
+    {
+      "name": "Blood Urea",
+      "value": 52,
+      "unit": "mg/dL",
+      "refLow": 15,
+      "refHigh": 45,
+      "rawRangeText": "15 - 45",
+      "printedCritical": false
+    },
+    {
+      "name": "Uric Acid",
+      "value": 6.1,
+      "unit": "mg/dL",
+      "refLow": 3.5,
+      "refHigh": 7.2,
+      "rawRangeText": "3.5 - 7.2",
+      "printedCritical": false
+    }
+  ]
+}

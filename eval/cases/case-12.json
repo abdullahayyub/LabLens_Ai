@@ -1,0 +1,35 @@
+{
+  "id": "case-12",
+  "category": "Bilingual Urdu header + CBC",
+  "reportDate": "2026-10-11",
+  "labName": "Al-Shifa Synthetic Diagnostics",
+  "tests": [
+    {
+      "name": "Haemoglobin",
+      "value": 11.6,
+      "unit": "g/dL",
+      "refLow": 12,
+      "refHigh": 15.5,
+      "rawRangeText": "12.0 - 15.5",
+      "printedCritical": false
+    },
+    {
+      "name": "WBC",
+      "value": 6.2,
+      "unit": "10^9/L",
+      "refLow": 4,
+      "refHigh": 11,
+      "rawRangeText": "4.0 - 11.0",
+      "printedCritical": false
+    },
+    {
+      "name": "ESR",
+      "value": 28,
+      "unit": "mm/hr",
+      "refLow": 0,
+      "refHigh": 20,
+      "rawRangeText": "0 - 20",
+      "printedCritical": false
+    }
+  ]
+}
