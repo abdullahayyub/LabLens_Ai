@@ -3,7 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
-import { LayoutDashboard, LogOut, Microscope, ShieldCheck, Upload } from "lucide-react";
+import {
+  History,
+  LayoutDashboard,
+  LineChart,
+  LogOut,
+  Microscope,
+  ShieldCheck,
+  Upload,
+} from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -60,7 +68,31 @@ export function SiteHeader() {
                 )}
               >
                 <Upload className="h-4 w-4" aria-hidden="true" />
-                <span>Upload</span>
+                <span className="hidden sm:inline">Upload</span>
+              </Link>
+              <Link
+                href="/history"
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
+                  pathname === "/history" || pathname.startsWith("/reports/")
+                    ? "bg-teal-50 text-teal-800"
+                    : "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+                )}
+              >
+                <History className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">History</span>
+              </Link>
+              <Link
+                href="/charts"
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
+                  pathname === "/charts"
+                    ? "bg-teal-50 text-teal-800"
+                    : "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+                )}
+              >
+                <LineChart className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">Charts</span>
               </Link>
               <Link
                 href="/privacy"
