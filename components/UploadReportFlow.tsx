@@ -7,13 +7,13 @@ import {
   CheckCircle2,
   FileText,
   Loader2,
-  RefreshCw,
   Upload,
 } from "lucide-react";
 import { MAX_UPLOAD_BYTES, prepareFileForUpload } from "@/lib/imageCompress";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ConfirmationTable } from "@/components/ConfirmationTable";
 
 export interface PersonOption {
   id: string;
@@ -401,66 +401,13 @@ export function UploadReportFlow({
         </Card>
       )}
 
-      {/* Extracted Draft Preview (upgraded to full Editable Confirmation & Save in Phase 5) */}
+      {/* Step 2: Editable Confirmation Table -> Save & Explain */}
       {draft && (
-        <Card>
-          <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <CardTitle>Step 2: Extracted Lab Values ({draft.tests.length} rows)</CardTitle>
-              <CardDescription>
-                Lab: {draft.labName || "Not detected"} · Date: {draft.reportDate}
-                {draft.droppedCount > 0
-                  ? ` · ${draft.droppedCount} non-numeric row(s) skipped`
-                  : ""}
-              </CardDescription>
-            </div>
-            <Button type="button" variant="outline" size="sm" onClick={handleReset}>
-              <RefreshCw className="h-4 w-4" aria-hidden="true" />
-              Upload Another
-            </Button>
-          </CardHeader>
-          <CardContent>
-            {draft.tests.length === 0 ? (
-              <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
-                No numeric test rows were detected in this file. Please try a
-                clearer, brighter photo of the results table.
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead>
-                    <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wide text-slate-600">
-                      <th className="py-2.5 pr-4">Test Name</th>
-                      <th className="py-2.5 pr-4">Value</th>
-                      <th className="py-2.5 pr-4">Unit</th>
-                      <th className="py-2.5 pr-4">Printed Range</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {draft.tests.map((row) => (
-                      <tr key={row.id}>
-                        <td className="py-2.5 pr-4 font-medium text-slate-900">
-                          {row.displayName}
-                        </td>
-                        <td className="py-2.5 pr-4 font-semibold text-slate-900">
-                          {row.value}
-                        </td>
-                        <td className="py-2.5 pr-4 text-slate-600">
-                          {row.unit || "—"}
-                        </td>
-                        <td className="py-2.5 pr-4 text-slate-600">
-                          {row.refLow || row.refHigh
-                            ? `${row.refLow || "—"} to ${row.refHigh || "—"}`
-                            : "No range on report"}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+        <ConfirmationTable
+          initialDraft={draft}
+          personId={selectedPersonId}
+          onReset={handleReset}
+        />
       )}
     </div>
   );
