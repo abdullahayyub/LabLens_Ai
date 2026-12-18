@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
-import { FileText, ShieldCheck, User } from "lucide-react";
+import { FileText, ShieldCheck, Upload, User } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { getCurrentUser } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import { Report } from "@/models/Report";
@@ -53,10 +55,19 @@ export default async function DashboardPage() {
               <strong>{user.language === "ur" ? "Urdu (اردو)" : "English"}</strong>
             </p>
           </div>
-          <Badge variant="default" className="self-start sm:self-center">
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            Private Account Active
-          </Badge>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Badge variant="default">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              Private Account
+            </Badge>
+            <Link
+              href="/upload"
+              className={buttonVariants({ variant: "default", size: "default" })}
+            >
+              <Upload className="h-4 w-4" aria-hidden="true" />
+              Upload Lab Report
+            </Link>
+          </div>
         </div>
 
         {dbError && (
