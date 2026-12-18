@@ -202,6 +202,19 @@ export function UploadReportFlow({
     }
   }
 
+  function handleManualEntry() {
+    setError(null);
+    setDraft({
+      reportDate: new Date().toISOString().slice(0, 10),
+      labName: "",
+      tests: [],
+      droppedCount: 0,
+      modelName: "manual-entry",
+      promptVersion: "manual",
+    });
+    setStage("extracted");
+  }
+
   function handleReset() {
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     setSelectedFile(null);
@@ -247,10 +260,23 @@ export function UploadReportFlow({
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3.5 text-sm text-rose-900"
+          className="flex flex-col gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3.5 text-sm text-rose-900 sm:flex-row sm:items-center sm:justify-between"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{error}</span>
+          <div className="flex items-start gap-2.5">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{error}</span>
+          </div>
+          {!limitReached && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleManualEntry}
+              className="shrink-0 self-start sm:self-center"
+            >
+              Enter Values Manually
+            </Button>
+          )}
         </div>
       )}
 
