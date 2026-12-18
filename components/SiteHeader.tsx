@@ -9,10 +9,12 @@ import {
   LineChart,
   LogOut,
   Microscope,
+  Settings,
   ShieldCheck,
   Upload,
 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 /**
@@ -84,6 +86,7 @@ export function SiteHeader() {
               </Link>
               <Link
                 href="/charts"
+                aria-label="Charts"
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
                   pathname === "/charts"
@@ -95,17 +98,19 @@ export function SiteHeader() {
                 <span className="hidden sm:inline">Charts</span>
               </Link>
               <Link
-                href="/privacy"
+                href="/settings"
+                aria-label="Settings"
                 className={cn(
-                  "hidden sm:inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
-                  pathname === "/privacy"
+                  "inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
+                  pathname === "/settings"
                     ? "bg-teal-50 text-teal-800"
                     : "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
                 )}
               >
-                <ShieldCheck className="h-4 w-4 text-teal-700" aria-hidden="true" />
-                <span>Privacy</span>
+                <Settings className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden md:inline">Settings</span>
               </Link>
+              <ThemeToggle />
               <Button
                 variant="outline"
                 size="sm"
@@ -125,6 +130,7 @@ export function SiteHeader() {
                 <ShieldCheck className="h-4 w-4 text-teal-700" aria-hidden="true" />
                 Privacy
               </Link>
+              <ThemeToggle />
               <Link
                 href="/login"
                 className={buttonVariants({ variant: "ghost", size: "sm" })}

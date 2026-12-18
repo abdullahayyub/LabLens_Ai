@@ -12,7 +12,7 @@ export function SiteFooter() {
           <Link href="/privacy" className="hover:text-teal-700 underline-offset-4 hover:underline">
             Privacy &amp; Data Policy
           </Link>
-          <Link href="/#how-it-works" className="hover:text-teal-700 underline-offset-4 hover:underline">
+          <Link href="/how-it-works" className="hover:text-teal-700 underline-offset-4 hover:underline">
             How it works
           </Link>
         </div>
