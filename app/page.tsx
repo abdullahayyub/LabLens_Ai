@@ -1,69 +1,177 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  Camera,
+  CheckCircle2,
+  FileSearch,
+  Languages,
+  LineChart,
+  Lock,
+  ShieldAlert,
+} from "lucide-react";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { DisclaimerBanner } from "@/components/DisclaimerBanner";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader />
+
+      <main className="flex-1">
+        {/* Hero section — explains LabLens AI in under 10 seconds */}
+        <section className="border-b border-slate-200 bg-white">
+          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+            <DisclaimerBanner className="mb-8" />
+
+            <div className="max-w-3xl space-y-5">
+              <Badge variant="default">English &amp; اردو Lab Report Explainer</Badge>
+              <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl leading-tight">
+                Understand your lab report before your doctor visit.
+              </h1>
+              <p className="text-base text-slate-600 sm:text-lg leading-relaxed">
+                Upload a phone photo or PDF of your CBC, lipid profile, HbA1c,
+                LFT, RFT, thyroid, or vitamin D report. LabLens AI extracts your
+                values, highlights out-of-range results using your lab&apos;s own
+                reference ranges, writes clear explanations in{" "}
+                <strong className="font-semibold text-slate-800">English or Urdu</strong>,
+                and tracks trends over time.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Link
+                  href="#how-it-works"
+                  className={buttonVariants({ variant: "default", size: "lg" })}
+                >
+                  See How It Works
+                </Link>
+                <Link
+                  href="/privacy"
+                  className={buttonVariants({ variant: "outline", size: "lg" })}
+                >
+                  Read Our Privacy Guarantee
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3-Step Pipeline Overview */}
+        <section id="how-it-works" className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+          <div className="mb-8 max-w-2xl space-y-2">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              Built for accuracy, safety, and clarity
+            </h2>
+            <p className="text-base text-slate-600">
+              Every report passes through a verified multi-step pipeline — you
+              always confirm your numbers before anything is saved.
+            </p>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <Card>
+              <CardHeader>
+                <span className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
+                  <Camera className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <CardTitle>1. Snap or Upload</CardTitle>
+                <CardDescription>
+                  Upload a JPG, PNG, or PDF (up to 4 MB). Images are compressed
+                  right in your browser and never stored on our servers.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <span className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
+                  <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <CardTitle>2. Review &amp; Confirm</CardTitle>
+                <CardDescription>
+                  Vision AI reads test names, values, units, and printed ranges.
+                  You verify or fix any row before flags are computed by code.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <span className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
+                  <Languages className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <CardTitle>3. Plain-Language Guide</CardTitle>
+                <CardDescription>
+                  Get calm, non-diagnostic explanations in English or{" "}
+                  <span className="font-urdu text-base" dir="rtl">
+                    اردو
+                  </span>{" "}
+                  plus 5–8 practical questions to take to your appointment.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </div>
+        </section>
+
+        {/* Safety & Privacy Pillars */}
+        <section className="border-t border-slate-200 bg-white">
+          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Card className="border-slate-200 bg-slate-50/50">
+                <CardHeader>
+                  <div className="flex items-center gap-2.5">
+                    <ShieldAlert className="h-5 w-5 text-teal-700" aria-hidden="true" />
+                    <CardTitle>Deterministic Flags, Zero Diagnoses</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3 text-sm text-slate-600 leading-relaxed">
+                  <p>
+                    Low, Normal, and High flags are computed strictly by code
+                    against the reference range printed on your report — never
+                    guessed by AI.
+                  </p>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <Badge variant="normal">Normal</Badge>
+                    <Badge variant="high">High (Amber)</Badge>
+                    <Badge variant="low">Low (Blue)</Badge>
+                    <Badge variant="neutral">No range on report</Badge>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-slate-200 bg-slate-50/50">
+                <CardHeader>
+                  <div className="flex items-center gap-2.5">
+                    <Lock className="h-5 w-5 text-teal-700" aria-hidden="true" />
+                    <CardTitle>Privacy by Design</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3 text-sm text-slate-600 leading-relaxed">
+                  <p>
+                    We never extract or send patient names, CNIC, phone numbers,
+                    or addresses to AI. Original files are discarded in memory
+                    right after extraction.
+                  </p>
+                  <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-teal-800 pt-1">
+                    <span className="inline-flex items-center gap-1">
+                      <FileSearch className="h-3.5 w-3.5" aria-hidden="true" />
+                      No files stored
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <LineChart className="h-3.5 w-3.5" aria-hidden="true" />
+                      Delete reports or account anytime
+                    </span>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

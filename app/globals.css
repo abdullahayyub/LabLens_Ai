@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
+/*
+ * LabLens AI Design Tokens
+ * Calm, trustworthy health-tech palette: clean white + soft teal/slate base.
+ * Semantic flag colors:
+ *   - Normal: Emerald / Green
+ *   - High:   Amber (never alarming red)
+ *   - Low:    Sky / Blue
+ *   - Critical banner only: Rose / Red
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --foreground: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-soft: #f0fdfa;
+}
+
+.dark {
+  --background: #0b1120;
+  --surface: #111827;
+  --foreground: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #1e293b;
+  --primary: #14b8a6;
+  --primary-hover: #0d9488;
+  --primary-soft: #042f2e;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --font-sans: var(--font-sans-latin), ui-sans-serif, system-ui, sans-serif;
+  --font-urdu: var(--font-urdu-arabic), "Noto Naskh Arabic", serif;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Urdu right-to-left text styling with comfortable line height for readability */
+.font-urdu {
+  font-family: var(--font-urdu);
+  line-height: 2;
+}
+
+/* Clean print styles so doctor-visit sheets print neatly via browser Save as PDF */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
 }
