@@ -109,7 +109,7 @@ export async function POST(request: Request) {
       }
     }
 
-    // 4 & 5. Vision AI Extraction + Zod Verification (with 1 stricter retry on bad JSON)
+    // 4 & 5. Vision AI Extraction + Zod Verification (with 1 smart retry)
     let verified;
     try {
       const firstRaw = await extractLabReportJSON({
@@ -119,36 +119,82 @@ export async function POST(request: Request) {
       });
       verified = parseAndVerifyExtraction(firstRaw);
     } catch (firstErr) {
-      if (firstErr instanceof Error && firstErr.message === "AI_TIMEOUT") {
+      const firstMsg = firstErr instanceof Error ? firstErr.message : String(firstErr);
+
+      if (firstMsg === "AI_TIMEOUT") {
         return NextResponse.json(
           { error: "Extraction timed out because the AI service was slow. Please try again." },
           { status: 504 }
         );
       }
 
-      // Retry once with stricter JSON formatting instruction
+      // Immediately surface provider config errors (e.g. deprecated AI_MODEL or invalid AI_API_KEY)
+      if (
+        firstMsg.includes("404") ||
+        firstMsg.includes("NOT_FOUND") ||
+        firstMsg.includes("API_KEY_INVALID") ||
+        firstMsg.includes("401") ||
+        firstMsg.includes("403")
+      ) {
+        console.error("AI provider configuration error during extraction:", firstMsg);
+        return NextResponse.json(
+          {
+            error:
+              "AI provider configuration error on the server. Please verify AI_MODEL (e.g. gemini-3.5-flash-lite) and AI_API_KEY in Vercel Environment Variables.",
+          },
+          { status: 502 }
+        );
+      }
+
+      // Brief backoff if Gemini returned a temporary 503/429 high-demand spike
+      const isTransientBusy =
+        firstMsg.includes("503") ||
+        firstMsg.includes("429") ||
+        firstMsg.includes("UNAVAILABLE") ||
+        firstMsg.includes("RESOURCE_EXHAUSTED");
+
+      if (isTransientBusy) {
+        await new Promise((r) => setTimeout(r, 2500));
+      }
+
+      // Retry once (with stricter JSON instruction if it was a parse/schema failure)
       try {
         const retryRaw = await extractLabReportJSON({
           buffer,
           mimeType: file.type,
-          systemPrompt: EXTRACTION_PROMPT_V2 + EXTRACTION_STRICT_RETRY_SUFFIX,
+          systemPrompt: isTransientBusy
+            ? EXTRACTION_PROMPT_V2
+            : EXTRACTION_PROMPT_V2 + EXTRACTION_STRICT_RETRY_SUFFIX,
         });
         verified = parseAndVerifyExtraction(retryRaw);
       } catch (retryErr) {
-        if (retryErr instanceof Error && retryErr.message === "AI_TIMEOUT") {
+        const retryMsg = retryErr instanceof Error ? retryErr.message : String(retryErr);
+        if (retryMsg === "AI_TIMEOUT") {
           return NextResponse.json(
             { error: "Extraction timed out. Please try again with a clearer, smaller image." },
             { status: 504 }
           );
         }
-        console.error(
-          "Extraction failed after retry:",
-          retryErr instanceof Error ? retryErr.message : "unknown error"
-        );
+        if (
+          retryMsg.includes("503") ||
+          retryMsg.includes("429") ||
+          retryMsg.includes("UNAVAILABLE") ||
+          retryMsg.includes("RESOURCE_EXHAUSTED")
+        ) {
+          console.error("AI provider temporarily busy after retry:", retryMsg);
+          return NextResponse.json(
+            {
+              error:
+                "The AI vision service is temporarily busy due to high demand. Please wait 10 seconds and try again, or enter values manually.",
+            },
+            { status: 503 }
+          );
+        }
+        console.error("Extraction failed after retry:", retryMsg);
         return NextResponse.json(
           {
             error:
-              "We could not reliably read test values from this file. Please try a clearer, well-lit photo or enter values manually.",
+              "We could not reliably read test values from this file. Please try a clearer, well-lit photo or click 'Enter Values Manually' below.",
           },
           { status: 502 }
         );

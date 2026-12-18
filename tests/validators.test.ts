@@ -55,6 +55,30 @@ describe("lib/validators — Zod schemas & extraction verification", () => {
     expect(verified.tests[1].refLow).toBe(150000);
   });
 
+  it("handles null unit, null rawRangeText, null printedCritical, and long range strings cleanly", () => {
+    const verified = parseAndVerifyExtraction({
+      reportDate: null,
+      labName: null,
+      tests: [
+        {
+          name: "Vitamin D (25-OH)",
+          value: "24.5",
+          unit: null,
+          refLow: 30,
+          refHigh: 100,
+          rawRangeText:
+            "Deficiency: <20, Insufficiency: 20-29, Sufficiency: 30-100 ng/mL (Adult Reference Range)",
+          printedCritical: null,
+        },
+      ],
+    });
+
+    expect(verified.tests).toHaveLength(1);
+    expect(verified.tests[0].unit).toBe("");
+    expect(verified.tests[0].printedCritical).toBe(false);
+    expect(verified.tests[0].rawRangeText.length).toBeLessThanOrEqual(80);
+  });
+
   it("rejects AI explanation payloads with fewer than 5 or more than 8 doctor questions", () => {
     const tooFew = aiExplanationResponseSchema.safeParse({
       summary: "Summary text with enough characters to pass.",

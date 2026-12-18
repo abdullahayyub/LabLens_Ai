@@ -79,19 +79,34 @@ export function coerceOptionalNumber(val: unknown): number | null {
 // ---------------------------------------------------------------------------
 
 export const rawExtractedTestSchema = z.object({
-  name: z.string().trim().min(1).max(120),
+  name: z.string().trim().min(1).transform((s) => s.slice(0, 120)),
   value: z.union([z.number(), z.string(), z.null()]).optional(),
-  unit: z.string().trim().max(40).optional().default(""),
+  unit: z
+    .string()
+    .trim()
+    .nullish()
+    .transform((s) => (s ? s.slice(0, 40) : "")),
   refLow: z.union([z.number(), z.string(), z.null()]).optional().default(null),
   refHigh: z.union([z.number(), z.string(), z.null()]).optional().default(null),
-  rawRangeText: z.string().trim().max(80).optional().default(""),
-  printedCritical: z.boolean().optional().default(false),
+  rawRangeText: z
+    .string()
+    .trim()
+    .nullish()
+    .transform((s) => (s ? s.slice(0, 80) : "")),
+  printedCritical: z
+    .union([z.boolean(), z.string(), z.null()])
+    .optional()
+    .transform((v) => v === true || v === "true"),
 });
 
 export const aiExtractionResponseSchema = z.object({
-  reportDate: z.string().trim().nullable().optional().default(null),
-  labName: z.string().trim().max(120).nullable().optional().default(""),
-  tests: z.array(rawExtractedTestSchema).max(120),
+  reportDate: z.string().trim().nullish().default(null),
+  labName: z
+    .string()
+    .trim()
+    .nullish()
+    .transform((s) => (s ? s.slice(0, 120) : "")),
+  tests: z.array(rawExtractedTestSchema).max(200),
 });
 
 export interface VerifiedExtractedTest {
