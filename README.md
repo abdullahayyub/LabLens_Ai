@@ -1,6 +1,6 @@
 # LabLens AI
 
-> **Live URL:** *(Will be added immediately after Phase 1 Vercel deployment)*
+> **Live URL:** https://lablensaii.vercel.app/
 
 **Plain-language AI lab report explainer for adults and caregivers in Pakistan.**
 
