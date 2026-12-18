@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LabLens AI
 
-## Getting Started
+> **Live URL:** *(Will be added immediately after Phase 1 Vercel deployment)*
 
-First, run the development server:
+**Plain-language AI lab report explainer for adults and caregivers in Pakistan.**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Upload a photo or PDF of a lab report (CBC, lipid profile, LFT, RFT, HbA1c, thyroid, vitamin D, etc.), review and confirm the extracted table, see deterministic Low/Normal/High flags against the lab's printed reference ranges, read calm educational explanations in **English or Urdu**, prepare questions for your doctor, and track trends over time.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> **Educational Disclaimer:** This tool explains lab values in general terms. It does not diagnose, treat, or replace your doctor.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Clone this repository and install dependencies:
+   ```bash
+   npm install
+   ```
+2. Copy `.env.example` to `.env.local` and fill in your credentials (`MONGODB_URI`, `AUTH_SECRET`, `AI_API_KEY`, `AI_MODEL`).
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Run unit tests:
+   ```bash
+   npm test
+   ```
 
-## Learn More
+## Tech Stack
+- **Framework:** Next.js (App Router, React, TypeScript)
+- **Styling & UI:** Tailwind CSS, shadcn/ui primitives, Lucide Icons, Recharts
+- **Database & Auth:** MongoDB Atlas + Mongoose (cached serverless connection), Auth.js (Credentials + bcryptjs)
+- **Validation & Testing:** Zod, Vitest
+- **AI Layer:** Isolated in `lib/ai.ts` (vision extraction + plain-language explanation)
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## AI Tool Usage Declaration
+Built step by step for the Introduction to AI semester project with assistance from Antigravity (AI coding assistant). All code is modular, commented, and reviewed for full viva comprehension.
