@@ -1,0 +1,35 @@
+{
+  "id": "case-15",
+  "category": "Low JPEG quality + slight rotation",
+  "reportDate": "2026-07-28",
+  "labName": "Hyderabad Path Lab",
+  "tests": [
+    {
+      "name": "SGPT",
+      "value": 82,
+      "unit": "U/L",
+      "refLow": null,
+      "refHigh": 41,
+      "rawRangeText": "< 41",
+      "printedCritical": false
+    },
+    {
+      "name": "SGOT",
+      "value": 55,
+      "unit": "U/L",
+      "refLow": null,
+      "refHigh": 40,
+      "rawRangeText": "< 40",
+      "printedCritical": false
+    },
+    {
+      "name": "Total Bilirubin",
+      "value": 1.6,
+      "unit": "mg/dL",
+      "refLow": 0.2,
+      "refHigh": 1.2,
+      "rawRangeText": "0.2 - 1.2",
+      "printedCritical": false
+    }
+  ]
+}

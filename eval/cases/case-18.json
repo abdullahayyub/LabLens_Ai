@@ -1,0 +1,35 @@
+{
+  "id": "case-18",
+  "category": "SI units (mmol/L) glucose & cholesterol",
+  "reportDate": "2026-10-04",
+  "labName": "International Reference Synthetic Lab",
+  "tests": [
+    {
+      "name": "Fasting Glucose",
+      "value": 6.4,
+      "unit": "mmol/L",
+      "refLow": 3.9,
+      "refHigh": 5.5,
+      "rawRangeText": "3.9 - 5.5",
+      "printedCritical": false
+    },
+    {
+      "name": "Total Cholesterol",
+      "value": 5.8,
+      "unit": "mmol/L",
+      "refLow": null,
+      "refHigh": 5.2,
+      "rawRangeText": "< 5.2",
+      "printedCritical": false
+    },
+    {
+      "name": "HDL",
+      "value": 1.2,
+      "unit": "mmol/L",
+      "refLow": 1,
+      "refHigh": null,
+      "rawRangeText": "> 1.0",
+      "printedCritical": false
+    }
+  ]
+}

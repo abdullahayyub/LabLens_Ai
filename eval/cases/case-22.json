@@ -1,0 +1,35 @@
+{
+  "id": "case-22",
+  "category": "Liver proteins & GGT",
+  "reportDate": "2026-09-26",
+  "labName": "Sargodha Diagnostic Associates",
+  "tests": [
+    {
+      "name": "Serum Albumin",
+      "value": 4.1,
+      "unit": "g/dL",
+      "refLow": 3.5,
+      "refHigh": 5,
+      "rawRangeText": "3.5 - 5.0",
+      "printedCritical": false
+    },
+    {
+      "name": "Total Protein",
+      "value": 7.2,
+      "unit": "g/dL",
+      "refLow": 6.4,
+      "refHigh": 8.3,
+      "rawRangeText": "6.4 - 8.3",
+      "printedCritical": false
+    },
+    {
+      "name": "GGT",
+      "value": 74,
+      "unit": "U/L",
+      "refLow": 8,
+      "refHigh": 61,
+      "rawRangeText": "8 - 61",
+      "printedCritical": false
+    }
+  ]
+}

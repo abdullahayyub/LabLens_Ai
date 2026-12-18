@@ -1,0 +1,35 @@
+{
+  "id": "case-19",
+  "category": "Mixed missing & present ranges",
+  "reportDate": "2026-09-17",
+  "labName": "Abbottabad Hill Diagnostics",
+  "tests": [
+    {
+      "name": "TSH",
+      "value": 2.3,
+      "unit": "mIU/L",
+      "refLow": 0.4,
+      "refHigh": 4.2,
+      "rawRangeText": "0.4 - 4.2",
+      "printedCritical": false
+    },
+    {
+      "name": "Vitamin D",
+      "value": 22.5,
+      "unit": "ng/mL",
+      "refLow": null,
+      "refHigh": null,
+      "rawRangeText": "",
+      "printedCritical": false
+    },
+    {
+      "name": "Serum Iron",
+      "value": 68,
+      "unit": "ug/dL",
+      "refLow": 60,
+      "refHigh": 170,
+      "rawRangeText": "60 - 170",
+      "printedCritical": false
+    }
+  ]
+}

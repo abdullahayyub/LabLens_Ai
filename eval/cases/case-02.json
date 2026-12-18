@@ -1,0 +1,44 @@
+{
+  "id": "case-02",
+  "category": "CBC abbreviations + phone tilt",
+  "reportDate": "2026-09-02",
+  "labName": "Lahore Central Clinical Lab",
+  "tests": [
+    {
+      "name": "Hb",
+      "value": 10.4,
+      "unit": "gm/dL",
+      "refLow": 12,
+      "refHigh": 15.5,
+      "rawRangeText": "12.0 - 15.5",
+      "printedCritical": false
+    },
+    {
+      "name": "TLC",
+      "value": 12.8,
+      "unit": "10^9/L",
+      "refLow": 4,
+      "refHigh": 11,
+      "rawRangeText": "4.0 - 11.0",
+      "printedCritical": false
+    },
+    {
+      "name": "RBC",
+      "value": 4.1,
+      "unit": "10^12/L",
+      "refLow": 4.2,
+      "refHigh": 5.4,
+      "rawRangeText": "4.2 - 5.4",
+      "printedCritical": false
+    },
+    {
+      "name": "PCV",
+      "value": 33.2,
+      "unit": "%",
+      "refLow": 36,
+      "refHigh": 46,
+      "rawRangeText": "36.0 - 46.0",
+      "printedCritical": false
+    }
+  ]
+}

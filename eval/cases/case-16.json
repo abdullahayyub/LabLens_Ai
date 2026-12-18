@@ -1,0 +1,62 @@
+{
+  "id": "case-16",
+  "category": "Full metabolic combo (6 rows)",
+  "reportDate": "2026-11-10",
+  "labName": "Islamabad Executive Synthetic Lab",
+  "tests": [
+    {
+      "name": "Hemoglobin",
+      "value": 15.1,
+      "unit": "g/dL",
+      "refLow": 13,
+      "refHigh": 17,
+      "rawRangeText": "13.0 - 17.0",
+      "printedCritical": false
+    },
+    {
+      "name": "HbA1c",
+      "value": 5.4,
+      "unit": "%",
+      "refLow": 4,
+      "refHigh": 5.6,
+      "rawRangeText": "4.0 - 5.6",
+      "printedCritical": false
+    },
+    {
+      "name": "Total Cholesterol",
+      "value": 184,
+      "unit": "mg/dL",
+      "refLow": null,
+      "refHigh": 200,
+      "rawRangeText": "< 200",
+      "printedCritical": false
+    },
+    {
+      "name": "LDL",
+      "value": 112,
+      "unit": "mg/dL",
+      "refLow": null,
+      "refHigh": 130,
+      "rawRangeText": "< 130",
+      "printedCritical": false
+    },
+    {
+      "name": "ALT",
+      "value": 29,
+      "unit": "U/L",
+      "refLow": null,
+      "refHigh": 41,
+      "rawRangeText": "Up to 41",
+      "printedCritical": false
+    },
+    {
+      "name": "Creatinine",
+      "value": 0.95,
+      "unit": "mg/dL",
+      "refLow": 0.7,
+      "refHigh": 1.3,
+      "rawRangeText": "0.7 - 1.3",
+      "printedCritical": false
+    }
+  ]
+}

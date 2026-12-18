@@ -1,0 +1,35 @@
+{
+  "id": "case-17",
+  "category": "Inflammation & Calcium panel",
+  "reportDate": "2026-08-30",
+  "labName": "Gujranwala Care Diagnostics",
+  "tests": [
+    {
+      "name": "CRP",
+      "value": 14.2,
+      "unit": "mg/L",
+      "refLow": null,
+      "refHigh": 5,
+      "rawRangeText": "< 5.0",
+      "printedCritical": false
+    },
+    {
+      "name": "ESR",
+      "value": 36,
+      "unit": "mm/hr",
+      "refLow": 0,
+      "refHigh": 20,
+      "rawRangeText": "0 - 20",
+      "printedCritical": false
+    },
+    {
+      "name": "Serum Calcium",
+      "value": 9.1,
+      "unit": "mg/dL",
+      "refLow": 8.5,
+      "refHigh": 10.2,
+      "rawRangeText": "8.5 - 10.2",
+      "printedCritical": false
+    }
+  ]
+}

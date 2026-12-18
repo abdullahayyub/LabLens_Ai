@@ -1,0 +1,44 @@
+{
+  "id": "case-03",
+  "category": "Lipid profile with one-sided ranges",
+  "reportDate": "2026-07-19",
+  "labName": "Crescent Synthetic Labs",
+  "tests": [
+    {
+      "name": "Total Cholesterol",
+      "value": 218,
+      "unit": "mg/dL",
+      "refLow": null,
+      "refHigh": 200,
+      "rawRangeText": "< 200",
+      "printedCritical": false
+    },
+    {
+      "name": "LDL Cholesterol",
+      "value": 146,
+      "unit": "mg/dL",
+      "refLow": null,
+      "refHigh": 130,
+      "rawRangeText": "< 130",
+      "printedCritical": false
+    },
+    {
+      "name": "HDL Cholesterol",
+      "value": 38,
+      "unit": "mg/dL",
+      "refLow": 40,
+      "refHigh": null,
+      "rawRangeText": "> 40",
+      "printedCritical": false
+    },
+    {
+      "name": "Triglycerides",
+      "value": 175,
+      "unit": "mg/dL",
+      "refLow": null,
+      "refHigh": 150,
+      "rawRangeText": "< 150",
+      "printedCritical": false
+    }
+  ]
+}

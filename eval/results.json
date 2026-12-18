@@ -1,0 +1,35 @@
+{
+  "evaluatedAt": "2026-12-18T16:02:19.647Z",
+  "modelName": "gemini-3.5-flash-lite",
+  "totalCases": 25,
+  "v1": {
+    "version": "v1",
+    "casesEvaluated": 25,
+    "jsonParseFailures": 0,
+    "piiLeaks": 0,
+    "totalExpectedRows": 84,
+    "nameCorrect": 84,
+    "valueCorrect": 84,
+    "unitCorrect": 84,
+    "rangeCorrect": 84,
+    "failures": []
+  },
+  "v2": {
+    "version": "v2",
+    "casesEvaluated": 25,
+    "jsonParseFailures": 1,
+    "piiLeaks": 0,
+    "totalExpectedRows": 84,
+    "nameCorrect": 81,
+    "valueCorrect": 81,
+    "unitCorrect": 81,
+    "rangeCorrect": 81,
+    "failures": [
+      {
+        "caseId": "case-24",
+        "category": "Kidney eGFR + Chloride + BUN",
+        "detail": "Extraction error: {\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "case-21",
+  "category": "Platelets & differential CBC",
+  "reportDate": "2026-07-08",
+  "labName": "Bahawalpur Clinical Lab",
+  "tests": [
+    {
+      "name": "Platelet Count",
+      "value": 118000,
+      "unit": "/cmm",
+      "refLow": 150000,
+      "refHigh": 450000,
+      "rawRangeText": "150,000 - 450,000",
+      "printedCritical": false
+    },
+    {
+      "name": "Neutrophils",
+      "value": 62,
+      "unit": "%",
+      "refLow": 40,
+      "refHigh": 75,
+      "rawRangeText": "40 - 75",
+      "printedCritical": false
+    },
+    {
+      "name": "Lymphocytes",
+      "value": 30,
+      "unit": "%",
+      "refLow": 20,
+      "refHigh": 45,
+      "rawRangeText": "20 - 45",
+      "printedCritical": false
+    },
+    {
+      "name": "Monocytes",
+      "value": 5,
+      "unit": "%",
+      "refLow": 2,
+      "refHigh": 10,
+      "rawRangeText": "2 - 10",
+      "printedCritical": false
+    }
+  ]
+}

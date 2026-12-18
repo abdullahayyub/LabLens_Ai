@@ -1,0 +1,35 @@
+{
+  "id": "case-07",
+  "category": "Thyroid profile",
+  "reportDate": "2026-06-30",
+  "labName": "Peshawar Clinical Path Lab",
+  "tests": [
+    {
+      "name": "TSH",
+      "value": 7.8,
+      "unit": "mIU/L",
+      "refLow": 0.4,
+      "refHigh": 4.2,
+      "rawRangeText": "0.4 - 4.2",
+      "printedCritical": false
+    },
+    {
+      "name": "Free T4",
+      "value": 0.95,
+      "unit": "ng/dL",
+      "refLow": 0.8,
+      "refHigh": 1.8,
+      "rawRangeText": "0.8 - 1.8",
+      "printedCritical": false
+    },
+    {
+      "name": "Free T3",
+      "value": 2.9,
+      "unit": "pg/mL",
+      "refLow": 2,
+      "refHigh": 4.4,
+      "rawRangeText": "2.0 - 4.4",
+      "printedCritical": false
+    }
+  ]
+}

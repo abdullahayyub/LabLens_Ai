@@ -1,0 +1,26 @@
+{
+  "id": "case-11",
+  "category": "Qualitative rows mixed with numeric rows",
+  "reportDate": "2026-08-05",
+  "labName": "Faisalabad General Lab",
+  "tests": [
+    {
+      "name": "FBS",
+      "value": 108,
+      "unit": "mg/dL",
+      "refLow": 70,
+      "refHigh": 99,
+      "rawRangeText": "70 - 99",
+      "printedCritical": false
+    },
+    {
+      "name": "HbA1c",
+      "value": 6.1,
+      "unit": "%",
+      "refLow": 4,
+      "refHigh": 5.6,
+      "rawRangeText": "4.0 - 5.6",
+      "printedCritical": false
+    }
+  ]
+}

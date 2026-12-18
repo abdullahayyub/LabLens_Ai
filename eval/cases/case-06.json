@@ -1,0 +1,53 @@
+{
+  "id": "case-06",
+  "category": "RFT + Electrolytes",
+  "reportDate": "2026-09-14",
+  "labName": "Rawalpindi Diagnostics Center",
+  "tests": [
+    {
+      "name": "Serum Creatinine",
+      "value": 1.15,
+      "unit": "mg/dL",
+      "refLow": 0.7,
+      "refHigh": 1.3,
+      "rawRangeText": "0.7 - 1.3",
+      "printedCritical": false
+    },
+    {
+      "name": "Blood Urea",
+      "value": 38,
+      "unit": "mg/dL",
+      "refLow": 15,
+      "refHigh": 45,
+      "rawRangeText": "15 - 45",
+      "printedCritical": false
+    },
+    {
+      "name": "Serum Uric Acid",
+      "value": 7.8,
+      "unit": "mg/dL",
+      "refLow": 3.5,
+      "refHigh": 7.2,
+      "rawRangeText": "3.5 - 7.2",
+      "printedCritical": false
+    },
+    {
+      "name": "Sodium",
+      "value": 140,
+      "unit": "mEq/L",
+      "refLow": 135,
+      "refHigh": 145,
+      "rawRangeText": "135 - 145",
+      "printedCritical": false
+    },
+    {
+      "name": "Potassium",
+      "value": 4.4,
+      "unit": "mEq/L",
+      "refLow": 3.5,
+      "refHigh": 5.1,
+      "rawRangeText": "3.5 - 5.1",
+      "printedCritical": false
+    }
+  ]
+}
