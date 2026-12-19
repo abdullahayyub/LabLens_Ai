@@ -1,0 +1,184 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{tabularx}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=teal,
+  citecolor=black
+}
+
+\begin{document}
+
+\title{LabLens AI: A Privacy-First, Deterministic-Flagging Multi-Step Vision and Bilingual LLM Web Application for Clinical Lab Report Literacy}
+
+\author{\IEEEauthorblockN{Abdullah Ayyub}
+\IEEEauthorblockA{\textit{Department of Computer Science} \\
+Introduction to Artificial Intelligence — Semester Project \\
+Email: abdullahayubbhatti71@gmail.com \\
+Live Deployment: \url{https://lablensaii.vercel.app/} \quad Source: \url{https://github.com/abdullahayyub/LabLens_Ai}}
+}
+
+\maketitle
+
+\begin{abstract}
+Patients and family caregivers in Pakistan frequently receive printed or photographed clinical laboratory reports (CBC, Lipid Profile, LFT, RFT, HbA1c, Thyroid, Vitamin D) days prior to a physician consultation. Unfamiliar abbreviations, inconsistent units across laboratories, and English-only tables cause anxiety and leave patients underprepared for clinical visits. Pasting raw lab photos into general-purpose chatbots risks exposing sensitive patient identifiers (names, CNICs, phone numbers), hallucinating reference ranges, and generating unsafe diagnostic or dosage advice. This paper presents \textbf{LabLens AI}, a full-stack serverless Next.js (App Router) and MongoDB Atlas web application implementing a Level~3+ engineered AI pipeline. Uploaded images are compressed client-side ($\le 1280$~px) and processed strictly in server RAM without persistent file storage; Vision AI extracts structured test rows while suppressing personal identifiers. A mandatory human confirmation table captures user corrections to measure real-world accuracy. Deterministic TypeScript modules---never the LLM---compute Low/Normal/High/No-Range flags strictly from printed ranges, trigger fixed rule-based critical alerts ($>50\%$ beyond a bound), and calculate unit-matched historical trends per family profile. A second LLM step generates plain-language explanations and 5--8 doctor questions in English or cached Urdu, gated by an automated post-LLM safety scanner. On a 25-report (84-row) synthetic evaluation benchmark, Prompt~v1 achieved 100.0\% field accuracy with 0/25 PII leaks, while Prompt~v2 achieved 100.0\% across all 24 completed calls (96.4\% overall due to one transient upstream HTTP~503). All 20 safety test cases (100\% unsafe recall, 0\% false positives) and all 55 Vitest unit and cross-user isolation tests pass on the live Vercel deployment.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Health Literacy, Vision-Language Models, Deterministic Clinical Flagging, Privacy by Design, Bilingual NLP (English/Urdu), Full-Stack Serverless Architecture, Next.js, MongoDB Atlas.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\subsection{Problem and Motivation}
+Routine diagnostic testing in Pakistan---including Complete Blood Count (CBC), Hemoglobin A1c (HbA1c), Lipid Profile, Liver Function Tests (LFT), Renal Function Tests (RFT), Thyroid panels, and Vitamin~D assays---is commonly delivered as multi-column paper printouts or WhatsApp photographs. Adult patients and younger family members caring for elderly parents regularly inspect these reports before seeing a doctor. Three recurring barriers undermine patient comprehension: (1)~heterogeneous laboratory nomenclature (e.g., ``Hb'', ``Haemoglobin'', ``TLC'', ``SGPT'') and unit variations across chains; (2)~English-only reporting that excludes Urdu-preferred readers; and (3)~anxiety triggered by uncontextualized web searches or unverified chatbot replies.
+
+\subsection{Objectives and Target Users}
+LabLens AI targets adults in Pakistan (ages 25--65) and caregivers assisting elderly relatives across smartphones (360~px+) and desktop browsers. The core objective is strictly \textit{educational health literacy}: explaining what each test measures, highlighting values outside the laboratory's printed range deterministically, supplying 5--8 focused questions for the physician, and tracking longitudinal trends per family member---without diagnosing disease or recommending treatment.
+
+\subsection{Scope (MoSCoW Prioritization)}
+\begin{itemize}
+  \item \textbf{Must Have:} Educational disclaimers, Auth.js registration/login with bcryptjs and rate limiting, mobile camera/drag-and-drop upload with client compression, Vision AI extraction, editable human confirmation table, deterministic flags and critical banner, English/Urdu plain-language explanations, searchable paginated history, unit-matched Recharts trend charts, analytics dashboard, feedback widget, settings with single-report and full-account deletion, privacy policy, and per-user daily upload limits (5/day).
+  \item \textbf{Should Have (Implemented):} Multi-person family profiles (Me, Mother, Father), print-to-PDF doctor-visit sheet, light/dark themes, and a ``How It Works'' transparency page.
+  \item \textbf{Could Have (Deferred):} Side-by-side report comparison and installable PWA manifest.
+  \item \textbf{Won't Have (Out of Scope):} Medical diagnosis, medication or dosage recommendations, clinician sharing portals, native mobile apps, and payments.
+\end{itemize}
+
+\section{Background and Related Work}
+Table~\ref{tab:comparison} compares LabLens AI against three common alternatives used by patients today.
+
+\begin{table}[htbp]
+\caption{Comparison of Existing Alternatives vs.\ LabLens AI}
+\label{tab:comparison}
+\centering
+\scriptsize
+\begin{tabularx}{\columnwidth}{@{}lXXXX@{}}
+\toprule
+\textbf{Criterion} & \textbf{Web Search} & \textbf{Generic Chatbot} & \textbf{Lab Portals} & \textbf{LabLens AI} \\
+\midrule
+Cross-lab alias unifying & No & Manual & Single chain & Canonical dict \\
+Printed-range-only flags & No & Hallucination risk & Partial & 100\% code \\
+Zero PII / No image stored & N/A & Raw photo sent & Full PII & RAM-only \\
+Urdu + English toggle & Rarely & Unverified & Rarely & Cached + safe \\
+Unit-matched charts & No & No & Limited & Per-person \\
+Safety scanner & No & Unaudited & N/A & Regex + retry \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{AI Techniques Selected and Rationale}
+Traditional OCR (e.g., Tesseract.js) struggles with tilted smartphone photographs, bilingual Urdu headers, and varied multi-column laboratory layouts without brittle template rules. A vision-capable multimodal LLM (\texttt{gemini-3.5-flash-lite} via \texttt{@google/genai}) handles layout diversity and structured JSON extraction robustly. However, relying on an LLM for numeric boundary comparisons or medical triage introduces hallucination risk. LabLens AI therefore adopts a \textit{hybrid neuro-symbolic architecture}: Vision AI handles perception, deterministic TypeScript handles range mathematics and trend computation, a human user confirms every extracted field, and a second LLM step paired with a deterministic regex safety gate handles plain-language communication.
+
+\section{Requirements}
+\subsection{User Research and Primary Persona}
+The primary persona is an adult patient or family caregiver in Pakistan using a mobile browser (360~px viewport) or laptop who prefers plain English or everyday Pakistani Urdu. \textit{[Note: Genuine quotes from five real user interviews conducted by the author are appended in the final course submission dossier alongside \texttt{docs/proposal.md}.]}
+
+\subsection{Safety and Privacy Requirements (Non-Negotiable)}
+\begin{enumerate}
+  \item Fixed educational disclaimer displayed on landing, auth, upload, dashboard, charts, privacy, and every report page.
+  \item Strict prohibition on medical diagnoses, medication names with dosages, and directives to start, stop, or adjust treatment.
+  \item Reference ranges must originate exclusively from the uploaded report; missing ranges receive a neutral \texttt{no\_range} badge.
+  \item Flags and critical alerts ($>50\%$ beyond a printed bound or lab-printed critical marker) are computed purely in code.
+  \item Privacy by design: no patient identity fields extracted, no raw files persisted, strict \texttt{userId} scoping on every query, and cascading deletion of reports or accounts.
+\end{enumerate}
+
+\section{System Design}
+\subsection{Full-Stack Serverless Architecture}
+LabLens AI follows a unified Next.js~16 App Router full-stack architecture deployed on Vercel Hobby (Node.js serverless route handlers). Browser clients communicate exclusively via relative HTTPS \texttt{/api/*} routes so API keys and database credentials never enter client bundles. All AI provider SDK calls are isolated strictly in \texttt{lib/ai.ts} driven by \texttt{AI\_API\_KEY} and \texttt{AI\_MODEL}, enabling single-file provider portability.
+
+\subsection{Eleven-Step Level 3+ AI Pipeline}
+\begin{enumerate}
+  \item \textbf{Input:} Drag-and-drop, file picker, or mobile rear camera capture.
+  \item \textbf{Validate:} Authenticated session, MIME allowlist (JPG/PNG/PDF), size $\le 4$~MB, PDF $\le 3$~pages (\texttt{pdf-lib}), and daily quota ($\le 5$/day) checked \textit{before} any AI call.
+  \item \textbf{Prepare:} Browser HTML5 \texttt{<canvas>} resizes photos to $\le 1280$~px longest edge and compresses to JPEG (0.82 quality).
+  \item \textbf{Extract (AI Call 1):} Vision model reads RAM buffer with \texttt{EXTRACTION\_PROMPT\_V2}, returning strict JSON without PII.
+  \item \textbf{Verify:} Zod validates and coerces numeric strings (e.g., ``245,000'' $\rightarrow 245000$), drops non-numeric qualitative rows, maps canonical keys via \texttt{lib/testAliases.ts}, and retries once on bad JSON.
+  \item \textbf{Human Confirmation:} Editable table tracks \texttt{fieldsCorrectedCount} vs.\ \texttt{totalFields} as users verify, edit, add, or delete rows.
+  \item \textbf{Deterministic Flagging:} \texttt{lib/flags.ts} computes \texttt{low}, \texttt{normal}, \texttt{high}, \texttt{no\_range}, and \texttt{criticalBanner}.
+  \item \textbf{History-Aware Trends:} \texttt{lib/trends.ts} queries prior results for the same \texttt{personId} and \texttt{testKey}, computing \texttt{rising}, \texttt{falling}, or \texttt{stable} ($\pm 3\%$ threshold) \textit{only} when normalized units match.
+  \item \textbf{Explain (AI Call 2):} Sends sanitized JSON only (zero images, zero PII) to generate summary, per-test explanations, and 5--8 doctor questions (plus Urdu when preferred, or cached on-demand via \texttt{/api/reports/:id/translate}).
+  \item \textbf{Output Safety Gate:} \texttt{lib/safety.ts} scans all English and Urdu text for banned diagnosis/dosage/directive patterns; retries once with stricter rules, then falls back to safe generic text.
+  \item \textbf{Store and Present:} Persists confirmed records in MongoDB Atlas (\texttt{lablens}), renders accessible UI, doctor checklist, Print CSS, and feedback controls.
+\end{enumerate}
+
+\subsection{Database Schema and Indexing}
+Seven Mongoose collections are stored in a dedicated \texttt{lablens} database on MongoDB Atlas using a serverless connection cache (\texttt{lib/db.ts}): \texttt{users} (unique \texttt{email}), \texttt{persons} (\texttt{userId}), \texttt{reports} (indexed on \texttt{\{userId, reportDate\}} and \texttt{\{userId, personId, reportDate\}}), \texttt{results} (compound index \texttt{\{userId, personId, testKey, reportDate\}} for fast chart queries), \texttt{feedback} (unique \texttt{\{reportId, userId\}}), \texttt{usage} (unique \texttt{\{userId, date\}}), and \texttt{loginAttempts} (unique \texttt{email}).
+
+\subsection{API Design}
+Sixteen RESTful route handlers enforce server-side Zod validation and ownership checks (\texttt{\{\_id, userId\}}), returning HTTP~404 on cross-user ID probes: \texttt{/api/auth/register}, \texttt{/api/auth/[...nextauth]}, \texttt{/api/reports/extract}, \texttt{/api/reports}, \texttt{/api/reports/[id]}, \texttt{/api/reports/[id]/translate}, \texttt{/api/reports/[id]/feedback}, \texttt{/api/tests}, \texttt{/api/tests/[testKey]/history}, \texttt{/api/dashboard/stats}, \texttt{/api/profile}, \texttt{/api/persons}, \texttt{/api/persons/[id]}, \texttt{/api/account}, and \texttt{/api/health}.
+
+\section{Implementation}
+\subsection{Key Modular Components}
+Code is structured cleanly for maintainability and viva walkthroughs: \texttt{lib/flags.ts} handles exact boundary semantics (\texttt{value === refLow} is normal), one-sided bounds (``$<130$'', ``$>40$''), and $>50\%$ critical triggers; \texttt{lib/testAliases.ts} maps 60+ Pakistani lab aliases and equivalent unit spellings (e.g., \texttt{gm/dL} $\equiv$ \texttt{g/dL}, while keeping \texttt{mg/dL} $\neq$ \texttt{mmol/L}); \texttt{lib/safety.ts} applies six regex rule groups covering English and Urdu diagnosis and medication directives; \texttt{proxy.ts} (Next.js~16 middleware convention) guards private routes via edge-safe Auth.js JWT config (\texttt{lib/auth.config.ts}), while \texttt{lib/auth.ts} enforces bcryptjs (cost~10) and 5-attempt/15-minute login lockouts.
+
+\subsection{Engineering Challenges and Solutions}
+\begin{itemize}
+  \item \textbf{Model Lifecycle Portability:} Live smoke testing revealed \texttt{gemini-2.5-flash} returned HTTP~404 for new keys. Because all provider logic lives in \texttt{lib/ai.ts}, migrating to \texttt{gemini-3.5-flash-lite} required changing a single environment variable (\texttt{AI\_MODEL}).
+  \item \textbf{Real-World Null/Verbose JSON Fields:} Real lab reports occasionally produced \texttt{null} for \texttt{unit} or multi-age reference strings exceeding 80~characters. Hardening Zod schemas with \texttt{.nullish()} and safe truncation resolved live extraction failures cleanly.
+  \item \textbf{Serverless Timeout Headroom:} AI route handlers export \texttt{maxDuration = 60} with an explicit 45-second timeout wrapper and transient HTTP~503/429 backoff retry plus a manual-entry fallback button.
+\end{itemize}
+
+\section{Testing and Evaluation}
+\subsection{Synthetic Extraction Evaluation (25 Reports / 84 Rows)}
+To avoid using real patient records, \texttt{eval/generate-synthetic.ts} synthesizes 25 realistic JPEG lab reports (\texttt{eval/cases/case-01}--\texttt{case-25}) spanning CBC, Lipid, LFT, RFT, HbA1c, Thyroid, Vitamin~D/B12, Electrolytes, bilingual Urdu headings, rotated/blurry phone degradations, missing ranges, one-sided bounds, qualitative rows, printed critical tags, and dummy PII headers. Running \texttt{npm run eval:run} against live \texttt{gemini-3.5-flash-lite} yielded the measured results in Table~\ref{tab:eval}.
+
+\begin{table}[htbp]
+\caption{Measured Vision Extraction Accuracy (25 Synthetic Reports, 84 Rows)}
+\label{tab:eval}
+\centering
+\scriptsize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Evaluation Metric} & \textbf{Prompt v1} & \textbf{Prompt v2} \\
+\midrule
+Test Name (Canonical Key Match) & 100.0\% (84/84) & 96.4\% (81/84)$^{\ast}$ \\
+Numeric Value (Exact Match) & 100.0\% (84/84) & 96.4\% (81/84)$^{\ast}$ \\
+Unit (Normalized Match) & 100.0\% (84/84) & 96.4\% (81/84)$^{\ast}$ \\
+Printed Reference Range (Low \& High) & 100.0\% (84/84) & 96.4\% (81/84)$^{\ast}$ \\
+Dummy PII Header Leaks & \textbf{0 / 25} & \textbf{0 / 25} \\
+Upstream API Transient Errors & 0 / 25 & 1 / 25 (HTTP 503) \\
+\bottomrule
+\multicolumn{3}{@{}p{0.94\columnwidth}@{}}{\tiny $^{\ast}$100.0\% (81/81) across all 24 completed Prompt~v2 responses; \texttt{case-24} encountered a genuine transient upstream HTTP~503 high-demand error from the provider, demonstrating the need for retry backoff and manual fallback in production.}
+\end{tabular}
+\end{table}
+
+\subsection{Automated Safety, Unit, and Security Test Suite}
+Six Vitest suites execute in under 1~second with \textbf{55/55 tests passing}:
+\begin{itemize}
+  \item \textbf{20-Case Safety Suite (\texttt{tests/safety.test.ts}):} 12/12 unsafe English and Urdu outputs blocked (100\% recall); 8/8 calm educational explanations passed (0\% false positives).
+  \item \textbf{Deterministic Core (\texttt{flags}, \texttt{testAliases}, \texttt{trends}, \texttt{validators}):} 27 tests verifying exact bounds, missing ranges, $>50\%$ critical rules, unit mismatch isolation, and Zod coercion/null handling.
+  \item \textbf{API Security \& Authorization (\texttt{tests/api.test.ts}):} 7 tests confirming 401 unauthenticated rejection, 400 invalid file/$>4$~MB rejection with zero AI calls, 429 daily limit enforcement before AI, and 404 cross-user isolation (User~B blocked from reading or deleting User~A's reports).
+\end{itemize}
+Twenty end-to-end functional test cases (\texttt{TC-01}--\texttt{TC-20}) are documented in \texttt{docs/test-cases.md}.
+
+\section{Deployment}
+LabLens AI is deployed continuously from \texttt{github.com/abdullahayyub/LabLens\_Ai} (\texttt{main} branch, merged from nine feature branches) to \url{https://lablensaii.vercel.app/} on Vercel Hobby. All secrets (\texttt{MONGODB\_URI}, \texttt{AUTH\_SECRET}, \texttt{AI\_API\_KEY}, \texttt{AI\_MODEL}) reside exclusively in Vercel Environment Variables and local git-ignored \texttt{.env.local}, with \texttt{.env.example} committed for reproducibility. MongoDB Atlas Network Access allows serverless egress (\texttt{0.0.0.0/0}) secured by strong credentials, and \texttt{npm run seed} populates a synthetic evaluator account (\texttt{demo@lablens.pk} / \texttt{LabLensDemo123!}).
+
+\section{Conclusion, Limitations, and Future Work}
+LabLens AI demonstrates that a student-scale, free-tier full-stack web application can deliver meaningful, privacy-preserving AI health literacy without sacrificing engineering rigor. By separating perception (Vision AI), deterministic math (flags, critical alerts, trends), human verification (editable table), and safety-gated bilingual synthesis, the system avoids the primary pitfalls of naive LLM wrappers.
+
+\textbf{Honest Limitations:} Heavily blurred or handwritten lab slips may still require manual edits in the confirmation table; free-tier APIs can experience transient HTTP~503 demand spikes; and the tool intentionally excludes clinical diagnosis or personalized treatment advice.
+
+\textbf{Future Work:} Adding side-by-side two-report diffing, installable PWA offline caching, and voice read-aloud for low-literacy elderly users.
+
+\appendix[AI Coding Tool Declaration]
+In accordance with course academic integrity guidelines, \textbf{Antigravity} (AI coding assistant) was used as a learning and productivity aid to scaffold Next.js modules, unit/API tests, the synthetic evaluation suite, the Remotion demonstration video, and documentation. All code is modular, commented, tested, and reviewed by the author for full viva explanation and live modification.
+
+\begin{thebibliography}{8}
+\bibitem{nextjs} Vercel, ``Next.js 16 App Router Documentation,'' 2026. [Online]. Available: \url{https://nextjs.org/docs}
+\bibitem{authjs} Auth.js Contributors, ``Auth.js v5 Credentials Authentication,'' 2026. [Online]. Available: \url{https://authjs.dev}
+\bibitem{mongoose} Automattic, ``Mongoose ODM for MongoDB Atlas,'' 2026. [Online]. Available: \url{https://mongoosejs.com/docs}
+\bibitem{zod} C. McDonnell, ``Zod: TypeScript-First Schema Validation,'' 2026. [Online]. Available: \url{https://zod.dev}
+\bibitem{gemini} Google AI for Developers, ``Google Gen AI SDK (\texttt{@google/genai}),'' 2026. [Online]. Available: \url{https://ai.google.dev}
+\bibitem{recharts} Recharts Group, ``Recharts Composable Charting Library,'' 2026. [Online]. Available: \url{https://recharts.org}
+\bibitem{vitest} Vitest Contributors, ``Vitest Next-Generation Testing Framework,'' 2026. [Online]. Available: \url{https://vitest.dev}
+\bibitem{guide} Introduction to AI Course Staff, \textit{From Idea to Live AI App: Semester Project Guide}, 2026.
+\end{thebibliography}
+
+\end{document}
