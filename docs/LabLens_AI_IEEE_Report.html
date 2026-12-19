@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LabLens AI — IEEE Technical Report</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.68in 0.62in 0.72in 0.62in;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 9.5pt;
+      line-height: 1.28;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+
+    /* IEEE Full-Width Title & Author Header */
+    .paper-header {
+      text-align: center;
+      margin-bottom: 14pt;
+      border-bottom: 1px solid #d4d4d8;
+      padding-bottom: 10pt;
+    }
+
+    .paper-title {
+      font-size: 20pt;
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0 0 10pt;
+      color: #000000;
+    }
+
+    .author-name {
+      font-size: 11pt;
+      font-weight: 600;
+      margin: 0 0 2pt;
+    }
+
+    .author-affil {
+      font-size: 9.2pt;
+      font-style: italic;
+      color: #222222;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .author-links {
+      font-size: 8.6pt;
+      font-style: normal;
+      color: #0f766e;
+      margin-top: 3pt;
+    }
+
+    /* IEEE Two-Column Body */
+    .two-col {
+      column-count: 2;
+      column-gap: 0.24in;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .abstract-box {
+      margin-bottom: 8pt;
+      font-size: 8.8pt;
+      line-height: 1.25;
+    }
+
+    .abstract-box strong {
+      font-style: italic;
+    }
+
+    .keywords {
+      font-size: 8.6pt;
+      margin-bottom: 10pt;
+      line-height: 1.25;
+    }
+
+    .keywords strong {
+      font-style: italic;
+    }
+
+    h2 {
+      font-size: 10pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+      letter-spacing: 0.03em;
+      margin: 11pt 0 5pt;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 9.4pt;
+      font-weight: 700;
+      font-style: italic;
+      text-align: left;
+      margin: 7pt 0 3pt;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 5.5pt;
+      text-indent: 1em;
+    }
+
+    p.no-indent {
+      text-indent: 0;
+    }
+
+    ul, ol {
+      margin: 3pt 0 6pt;
+      padding-left: 15pt;
+    }
+
+    li {
+      margin-bottom: 2.5pt;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.2pt;
+      background: #f4f4f5;
+      padding: 0.5pt 2.5pt;
+      border-radius: 2pt;
+    }
+
+    /* IEEE Tables */
+    .ieee-table-wrap {
+      margin: 8pt 0 10pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .table-caption {
+      font-size: 8pt;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4pt;
+      line-height: 1.2;
+    }
+
+    .table-caption .tab-num {
+      display: block;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.7pt;
+      line-height: 1.2;
+      text-align: left;
+      border-top: 1.3px solid #000;
+      border-bottom: 1.3px solid #000;
+    }
+
+    th {
+      font-weight: 700;
+      padding: 3.5pt 3pt;
+      border-bottom: 0.8px solid #000;
+      background: #f8fafc;
+    }
+
+    td {
+      padding: 3pt 3pt;
+      vertical-align: top;
+      border-bottom: 0.4px solid #e4e4e7;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table-note {
+      font-size: 7.3pt;
+      color: #333;
+      margin-top: 3pt;
+      line-height: 1.2;
+      text-align: left;
+    }
+
+    /* Figures */
+    .ieee-figure {
+      margin: 8pt 0 10pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      text-align: center;
+    }
+
+    .ieee-figure svg {
+      max-width: 100%;
+      height: auto;
+      border: 0.6px solid #cbd5e1;
+      border-radius: 4pt;
+      background: #ffffff;
+    }
+
+    .fig-caption {
+      font-size: 8pt;
+      text-align: justify;
+      margin-top: 4pt;
+      line-height: 1.22;
+    }
+
+    .span-full {
+      column-span: all;
+      margin: 10pt 0;
+      break-inside: avoid;
+    }
+
+    /* References */
+    .refs {
+      font-size: 8.2pt;
+      line-height: 1.24;
+      padding-left: 16pt;
+      text-align: left;
+    }
+
+    .refs li {
+      margin-bottom: 3pt;
+    }
+  </style>
+</head>
+<body>
+  <header class="paper-header">
+    <h1 class="paper-title">
+      LabLens AI: A Privacy-First, Deterministic-Flagging Multi-Step Vision and Bilingual LLM Web Application for Clinical Lab Report Literacy
+    </h1>
+    <p class="author-name no-indent">Abdullah Ayyub</p>
+    <p class="author-affil no-indent">
+      Department of Computer Science — Introduction to Artificial Intelligence (Semester Project)<br />
+      Email: abdullahayubbhatti71@gmail.com
+    </p>
+    <p class="author-links no-indent">
+      Live Deployment: https://lablensaii.vercel.app/ &nbsp;&bull;&nbsp; Repository: https://github.com/abdullahayyub/LabLens_Ai
+    </p>
+  </header>
+
+  <div class="two-col">
+    <div class="abstract-box">
+      <strong>Abstract—</strong>Patients and family caregivers in Pakistan regularly receive printed or photographed clinical laboratory reports (CBC, Lipid Profile, LFT, RFT, HbA1c, Thyroid, Vitamin D) days prior to seeing a physician. Dense medical abbreviations, inconsistent units across laboratories, and English-only tables create anxiety and leave patients unprepared for clinic appointments. Pasting raw lab photos into generic chatbots exposes sensitive personal identifiers (name, CNIC, phone), risks hallucinated reference ranges, and can generate unsafe diagnostic or dosage advice. This paper presents <b>LabLens AI</b>, a full-stack serverless Next.js (App Router) and MongoDB Atlas application implementing a Level 3+ engineered AI pipeline. Uploaded photos are compressed client-side (&le;1280&nbsp;px) and processed strictly in serverless RAM without persistent file storage; Vision AI extracts structured test rows while suppressing patient PII. A mandatory human confirmation table captures edits to measure real-world accuracy. Deterministic TypeScript modules—never the LLM—compute Low/Normal/High/No-Range flags strictly from printed ranges, trigger fixed rule-based critical banners (&gt;50% beyond a bound), and calculate unit-matched historical trends per family profile. A second LLM call generates plain-language explanations and 5–8 doctor questions in English or cached Urdu, gated by an automated post-LLM safety scanner. Evaluated on 25 synthetic lab reports (84 test rows), Prompt v1 achieved 100.0% field accuracy with 0/25 PII leaks, while Prompt v2 achieved 100.0% across all 24 completed calls (96.4% overall due to one genuine upstream HTTP 503). All 20 safety cases (100% unsafe recall, 0% false positives) and all 55 Vitest unit and cross-user isolation tests pass on the live Vercel deployment.
+    </div>
+
+    <div class="keywords">
+      <strong>Index Terms—</strong>Health Literacy, Vision-Language Models, Deterministic Clinical Flagging, Privacy by Design, Bilingual NLP (English/Urdu), Serverless Full-Stack Web App, Next.js, MongoDB Atlas.
+    </div>
+
+    <h2>I. Introduction</h2>
+    <h3>A. Problem and Motivation</h3>
+    <p>Routine laboratory diagnostics in Pakistan—such as Complete Blood Count (CBC), Hemoglobin A1c (HbA1c), Lipid Profile, Liver Function Tests (LFT), Renal Function Tests (RFT), Thyroid panels, and Vitamin D assays—are routinely issued as multi-column printouts or WhatsApp photographs. Adults and younger relatives assisting elderly parents frequently review these results before consulting a doctor. Three recurring barriers impede comprehension: (1) heterogeneous test nomenclature (e.g., <em>Hb</em>, <em>Haemoglobin</em>, <em>TLC</em>, <em>SGPT</em>) and inconsistent measurement units across laboratory chains; (2) English-only tables that exclude Urdu-preferred readers; and (3) unnecessary fear triggered by uncontextualized web searches or unverified chatbot outputs.</p>
+
+    <h3>B. Target Users and Educational Scope</h3>
+    <p>LabLens AI serves adults in Pakistan (ages 25–65) and family caregivers across smartphones (360&nbsp;px+) and laptops. The product is strictly an <em>educational explainer</em>: it explains what each test measures, highlights values outside the lab's printed reference range deterministically, prepares 5–8 doctor appointment questions, and tracks longitudinal trends per family member—without diagnosing conditions or recommending treatments.</p>
+
+    <h3>C. MoSCoW Scope Prioritization</h3>
+    <ul>
+      <li><b>Must Have (Live):</b> Landing page &amp; mandatory disclaimer, Auth.js credentials with bcryptjs and rate limiting, mobile camera/drag-and-drop upload with client compression, Vision AI extraction, editable confirmation table, deterministic flags &amp; critical banner, English/Urdu explanations &amp; doctor checklist, paginated searchable history, unit-matched Recharts trend charts, analytics dashboard, feedback widget, profile/settings with report &amp; account deletion, privacy policy, and 5/day server-side quota.</li>
+      <li><b>Should Have (Live):</b> Multi-person family profiles (<em>Me</em>, <em>Mother</em>, <em>Father</em>), printable doctor-visit sheet (print CSS), light/dark theme toggle, and a <em>How It Works</em> pipeline page.</li>
+      <li><b>Could Have (Deferred):</b> Side-by-side two-report comparison and installable PWA.</li>
+      <li><b>Won't Have (Out of Scope):</b> Medical diagnosis, medication/dosage guidance, native mobile apps, clinician sharing portals, and payments.</li>
+    </ul>
+
+    <h2>II. Background and Related Work</h2>
+    <p>Patients currently rely on web search, general chatbots, or single-lab portals. Table&nbsp;I summarizes how LabLens AI closes the safety, privacy, and longitudinal-tracking gap—passing both the <em>ChatGPT test</em> and the <em>remove-the-AI test</em>.</p>
+
+    <div class="ieee-table-wrap">
+      <div class="table-caption">
+        <span class="tab-num">TABLE I</span>
+        Comparison of Existing Solutions vs. LabLens AI
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Web Search</th>
+            <th>ChatGPT</th>
+            <th>Lab Portals</th>
+            <th>LabLens AI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cross-lab alias unifying</td>
+            <td>No</td>
+            <td>Manual</td>
+            <td>1 lab chain</td>
+            <td>Canonical dict</td>
+          </tr>
+          <tr>
+            <td>Printed-range-only flags</td>
+            <td>No</td>
+            <td>Hallucinates</td>
+            <td>Partial</td>
+            <td>100% code</td>
+          </tr>
+          <tr>
+            <td>Zero PII / No file stored</td>
+            <td>N/A</td>
+            <td>Raw photo</td>
+            <td>Stores PII</td>
+            <td>RAM-only</td>
+          </tr>
+          <tr>
+            <td>Urdu + English toggle</td>
+            <td>Rarely</td>
+            <td>Unverified</td>
+            <td>Rarely</td>
+            <td>Cached + safe</td>
+          </tr>
+          <tr>
+            <td>Unit-matched trends</td>
+            <td>No</td>
+            <td>No</td>
+            <td>Limited</td>
+            <td>Per-person</td>
+          </tr>
+          <tr>
+            <td>Automated safety gate</td>
+            <td>No</td>
+            <td>Unaudited</td>
+            <td>N/A</td>
+            <td>Regex + retry</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>A. AI Technique Selection</h3>
+    <p>Classical OCR libraries (e.g., Tesseract.js) degrade sharply on tilted phone photos, shadow gradients, and bilingual headers. Multimodal Vision LLMs (<code>gemini-3.5-flash-lite</code> via <code>@google/genai</code>) parse diverse layouts into structured JSON accurately. Conversely, delegating numeric comparisons or triage to an LLM risks hallucination. LabLens AI therefore adopts a <em>hybrid neuro-symbolic design</em>: Vision AI performs perception, deterministic TypeScript computes flags/trends, humans confirm every value, and a safety-gated LLM produces accessible English and Urdu literacy text.</p>
+
+    <h2>III. Requirements</h2>
+    <h3>A. Functional &amp; Non-Functional Requirements</h3>
+    <p>Key user stories cover: (1) uploading JPG/PNG/PDF reports (&le;4&nbsp;MB, PDF &le;3 pages) with responsive feedback; (2) reviewing and correcting extracted rows before persistence; (3) viewing color-coded semantic badges (green normal, amber high, blue low, slate no-range; red reserved strictly for the critical banner); (4) toggling English and RTL Urdu; (5) searching history and plotting unit-matched trends per family member; and (6) managing passwords, profiles, and deletion controls. Non-functional targets include 360&nbsp;px mobile usability, zero leaked stack traces, and serverless response completion within Vercel Hobby's 60-second limit.</p>
+
+    <h3>B. Safety and Privacy Rules</h3>
+    <ol>
+      <li>Fixed disclaimer rendered on every public, upload, dashboard, chart, privacy, and report page.</li>
+      <li>Zero diagnostic claims, medication dosages, or treatment start/stop directives.</li>
+      <li>No invented reference ranges; omitted ranges display <em>No range on report</em> without flagging.</li>
+      <li>Deterministic flags and rule-based critical alerts (&gt;50% beyond a printed bound or lab critical tag) computed solely in code.</li>
+      <li>Privacy by design: original files never persisted, patient identity excluded from extraction and explanation prompts, and strict <code>userId</code> ownership filters on every query.</li>
+    </ol>
+
+    <!-- Full-Width Architecture Figure -->
+    <div class="span-full ieee-figure">
+      <svg viewBox="0 0 760 225" width="760" height="225" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+        <!-- Browser -->
+        <rect x="10" y="40" width="140" height="145" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="80" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">User Browser</text>
+        <text x="80" y="80" text-anchor="middle" font-size="9" fill="#475569">(360px Mobile / Laptop)</text>
+        <text x="80" y="102" text-anchor="middle" font-size="8.5" fill="#0f766e">&bull; Canvas Resize (&le;1280px)</text>
+        <text x="80" y="118" text-anchor="middle" font-size="8.5" fill="#0f766e">&bull; Confirmation Table</text>
+        <text x="80" y="134" text-anchor="middle" font-size="8.5" fill="#0f766e">&bull; English / Urdu Toggle</text>
+        <text x="80" y="150" text-anchor="middle" font-size="8.5" fill="#0f766e">&bull; Recharts + Print CSS</text>
+        <text x="80" y="166" text-anchor="middle" font-size="8.5" fill="#0f766e">&bull; Light / Dark Theme</text>
+
+        <!-- Arrow Browser -> Vercel -->
+        <line x1="150" y1="112" x2="188" y2="112" stroke="#0f766e" stroke-width="1.6"/>
+        <polygon points="188,108 196,112 188,116" fill="#0f766e"/>
+        <text x="172" y="103" text-anchor="middle" font-size="8" fill="#475569">HTTPS</text>
+
+        <!-- Vercel Serverless Box -->
+        <rect x="196" y="14" width="346" height="198" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 2"/>
+        <text x="369" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Vercel Hobby — Next.js 16 App Router (Node.js)</text>
+
+        <!-- Proxy & Auth -->
+        <rect x="210" y="42" width="150" height="44" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+        <text x="285" y="59" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">proxy.ts &amp; lib/auth.ts</text>
+        <text x="285" y="74" text-anchor="middle" font-size="8" fill="#475569">Auth.js JWT &bull; bcrypt &bull; 5/15m Lock</text>
+
+        <!-- Quota & Zod -->
+        <rect x="374" y="42" width="154" height="44" rx="5" fill="#f8fafc" stroke="#94a3b8"/>
+        <text x="451" y="59" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">validators.ts &amp; usage.ts</text>
+        <text x="451" y="74" text-anchor="middle" font-size="8" fill="#475569">Zod &bull; PDF &le;3p &bull; 5/day Quota</text>
+
+        <!-- Deterministic Core -->
+        <rect x="210" y="98" width="318" height="48" rx="5" fill="#ecfdf5" stroke="#10b981"/>
+        <text x="369" y="116" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">Deterministic Core (Zero LLM Decision Making)</text>
+        <text x="369" y="132" text-anchor="middle" font-size="8.2" fill="#065f46">lib/flags.ts (Low/High/Critical) &bull; lib/testAliases.ts &bull; lib/trends.ts &bull; lib/safety.ts</text>
+
+        <!-- Single AI Adapter -->
+        <rect x="210" y="156" width="318" height="42" rx="5" fill="#fffbeb" stroke="#f59e0b"/>
+        <text x="369" y="173" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">Single AI Adapter: lib/ai.ts + lib/prompts.ts</text>
+        <text x="369" y="188" text-anchor="middle" font-size="8.2" fill="#92400e">Env-only AI_API_KEY &amp; AI_MODEL (45s timeout, retry, safe fallback)</text>
+
+        <!-- Arrows to Mongo & Gemini -->
+        <line x1="542" y1="75" x2="582" y2="75" stroke="#0f766e" stroke-width="1.6"/>
+        <polygon points="582,71 590,75 582,79" fill="#0f766e"/>
+
+        <line x1="542" y1="168" x2="582" y2="168" stroke="#d97706" stroke-width="1.6"/>
+        <polygon points="582,164 590,168 582,172" fill="#d97706"/>
+
+        <!-- MongoDB Atlas -->
+        <rect x="590" y="22" width="160" height="96" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="670" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">MongoDB Atlas</text>
+        <text x="670" y="59" text-anchor="middle" font-size="8.5" fill="#0f766e">Database: lablens (Cached)</text>
+        <text x="670" y="76" text-anchor="middle" font-size="8" fill="#475569">users &bull; persons &bull; reports</text>
+        <text x="670" y="90" text-anchor="middle" font-size="8" fill="#475569">results &bull; feedback &bull; usage</text>
+        <text x="670" y="105" text-anchor="middle" font-size="8" font-weight="700" fill="#065f46">Zero Images / Zero PII</text>
+
+        <!-- Gemini Vision & LLM -->
+        <rect x="590" y="130" width="160" height="80" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+        <text x="670" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Gemini Vision/LLM</text>
+        <text x="670" y="165" text-anchor="middle" font-size="8.2" fill="#92400e">gemini-3.5-flash-lite</text>
+        <text x="670" y="182" text-anchor="middle" font-size="8" fill="#475569">Call 1: RAM Buffer &rarr; JSON</text>
+        <text x="670" y="196" text-anchor="middle" font-size="8" fill="#475569">Call 2: Sanitized &rarr; EN/UR</text>
+      </svg>
+      <div class="fig-caption">
+        <b>Fig. 1.</b> System architecture of LabLens AI on Vercel Hobby and MongoDB Atlas. Sensitive secrets remain server-side, original files stay strictly in RAM during Vision extraction, deterministic TypeScript modules compute flags and trends, and all provider SDK code is isolated in <code>lib/ai.ts</code>.
+      </div>
+    </div>
+
+    <h2>IV. System Design</h2>
+    <h3>A. Eleven-Step Level 3+ AI Pipeline</h3>
+    <ol>
+      <li><b>Input &amp; Client Prep:</b> Drag-and-drop or mobile camera input; HTML5 <code>&lt;canvas&gt;</code> resizes photos to &le;1280&nbsp;px JPEG before upload.</li>
+      <li><b>Server Validation &amp; Quota:</b> Auth check, MIME allowlist (JPG/PNG/PDF), size &le;4&nbsp;MB, PDF &le;3 pages (<code>pdf-lib</code>), and daily limit (5/day) enforced before any AI call.</li>
+      <li><b>Vision Extraction (Call 1):</b> RAM buffer sent to <code>gemini-3.5-flash-lite</code> with <code>EXTRACTION_PROMPT_V2</code> ignoring patient PII.</li>
+      <li><b>Verify &amp; Normalize:</b> Zod validates/coerces numbers, drops qualitative rows (e.g., <em>Negative</em>), maps canonical keys via <code>lib/testAliases.ts</code>, and retries once on malformed JSON.</li>
+      <li><b>Human Confirmation:</b> Editable table tracks <code>fieldsCorrectedCount</code> vs. <code>totalFields</code> to quantify live accuracy.</li>
+      <li><b>Deterministic Flagging &amp; Trends:</b> <code>lib/flags.ts</code> computes Low/Normal/High/No-Range and critical alerts; <code>lib/trends.ts</code> compares against prior same-person, same-unit results (&plusmn;3% stability band).</li>
+      <li><b>Explanation &amp; Safety Gate (Call 2):</b> Sends sanitized JSON only (no image, no PII) to produce summary, per-test explanations, and 5–8 doctor questions (plus Urdu on preference or on-demand cached via <code>/api/reports/:id/translate</code>). <code>lib/safety.ts</code> scans every output, retries once if unsafe, or falls back to safe text.</li>
+    </ol>
+
+    <h3>B. Database Schema &amp; API Routes</h3>
+    <p>Seven Mongoose collections live in a dedicated <code>lablens</code> Atlas database with serverless connection caching (<code>lib/db.ts</code>): <code>users</code>, <code>persons</code>, <code>reports</code>, <code>results</code> (compound index <code>{userId, personId, testKey, reportDate}</code>), <code>feedback</code>, <code>usage</code>, and <code>loginAttempts</code>. Sixteen Next.js Route Handlers enforce Zod validation and <code>userId</code> ownership checks, returning HTTP&nbsp;404 on unauthorized ID access.</p>
+
+    <h2>V. Implementation</h2>
+    <h3>A. Core Deterministic and Security Modules</h3>
+    <p>Every security and clinical-math concern is separated into focused, commented TypeScript files: <code>lib/flags.ts</code> treats exact boundaries (<code>value === refLow</code> or <code>refHigh</code>) as normal, handles one-sided bounds (<code>&lt;&nbsp;130</code>, <code>&gt;&nbsp;40</code>), and triggers <code>CRITICAL_BANNER_TEXT</code> when a reading exceeds a bound by &gt;50% or has a printed critical marker. <code>lib/testAliases.ts</code> unifies 60+ Pakistani lab aliases (e.g., <code>Hb</code>/<code>Haemoglobin</code> &rarr; <code>hemoglobin</code>; <code>SGPT</code> &rarr; <code>alt_sgpt</code>) and normalizes equivalent unit spellings (<code>gm/dL</code> &equiv; <code>g/dL</code>) while strictly separating incompatible systems (<code>mg/dL</code> &ne; <code>mmol/L</code>). <code>lib/safety.ts</code> applies six English and Urdu regex rule sets blocking diagnoses, drug dosages, and treatment stop/start directives. Authentication uses Auth.js v5 with Next.js&nbsp;16 <code>proxy.ts</code>, <code>bcryptjs</code> (cost 10), and a 5-failure/15-minute lockout via <code>LoginAttempt</code>.</p>
+
+    <h3>B. Key Challenges and Engineering Resolutions</h3>
+    <ul>
+      <li><b>Model Deprecation Portability:</b> Live testing showed <code>gemini-2.5-flash</code> returned HTTP&nbsp;404 for new keys. Because provider code is isolated in <code>lib/ai.ts</code>, switching to <code>gemini-3.5-flash-lite</code> required updating only <code>AI_MODEL</code>.</li>
+      <li><b>Real-World JSON Edge Cases:</b> Production tests revealed real lab reports sometimes output <code>null</code> units or &gt;80-character multi-age range descriptions. Updating Zod fields to <code>.nullish()</code> with safe truncation resolved live 502 errors, supplemented by a 2.5s backoff retry for HTTP&nbsp;503 spikes and a direct <em>Enter Values Manually</em> fallback button.</li>
+    </ul>
+
+    <h2>VI. Testing and Evaluation</h2>
+    <h3>A. 25-Case Synthetic Extraction Benchmark (v1 vs. v2)</h3>
+    <p>Using <code>eval/generate-synthetic.ts</code> (powered by <code>sharp</code>), we generated 25 purely synthetic lab report JPEGs (84 test rows, zero real patient data) spanning CBC, Lipid, LFT, RFT, HbA1c, Thyroid, Vitamins, Urdu headings, tilted/blurry phone photos, missing ranges, one-sided bounds, qualitative rows, critical tags, and dummy PII headers. Running <code>npm run eval:run</code> against live <code>gemini-3.5-flash-lite</code> produced the measured results in Table&nbsp;II and Fig.&nbsp;2.</p>
+
+    <div class="ieee-table-wrap">
+      <div class="table-caption">
+        <span class="tab-num">TABLE II</span>
+        Measured Extraction Accuracy (25 Synthetic Reports, 84 Rows)
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Prompt v1</th>
+            <th>Prompt v2</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Test Name (Canonical Key)</td>
+            <td>100.0% (84/84)</td>
+            <td>96.4% (81/84)*</td>
+          </tr>
+          <tr>
+            <td>Numeric Value (Exact)</td>
+            <td>100.0% (84/84)</td>
+            <td>96.4% (81/84)*</td>
+          </tr>
+          <tr>
+            <td>Unit (Normalized)</td>
+            <td>100.0% (84/84)</td>
+            <td>96.4% (81/84)*</td>
+          </tr>
+          <tr>
+            <td>Printed Reference Range</td>
+            <td>100.0% (84/84)</td>
+            <td>96.4% (81/84)*</td>
+          </tr>
+          <tr>
+            <td>Dummy PII Header Leaks</td>
+            <td><b>0 / 25</b></td>
+            <td><b>0 / 25</b></td>
+          </tr>
+          <tr>
+            <td>Transient API Errors</td>
+            <td>0 / 25</td>
+            <td>1 / 25 (HTTP 503)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="table-note">
+        *Prompt v2 achieved 100.0% (81/81) on all 24 completed calls; <code>case-24</code> encountered one genuine upstream HTTP&nbsp;503 high-demand error, motivating our 503 retry backoff and manual fallback UI.
+      </div>
+    </div>
+
+    <div class="ieee-figure">
+      <svg viewBox="0 0 360 155" width="360" height="155" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+        <text x="180" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Measured Evaluation &amp; Test Pass Rates (%)</text>
+
+        <!-- Bar 1 -->
+        <text x="12" y="42" font-size="8.5" fill="#334155">Extraction Prompt v1 (84/84)</text>
+        <rect x="152" y="32" width="155" height="13" rx="3" fill="#e2e8f0"/>
+        <rect x="152" y="32" width="155" height="13" rx="3" fill="#0f766e"/>
+        <text x="313" y="42" font-size="8.5" font-weight="700" fill="#0f766e">100.0%</text>
+
+        <!-- Bar 2 -->
+        <text x="12" y="68" font-size="8.5" fill="#334155">Extraction Prompt v2 (81/84)</text>
+        <rect x="152" y="58" width="155" height="13" rx="3" fill="#e2e8f0"/>
+        <rect x="152" y="58" width="149.4" height="13" rx="3" fill="#14b8a6"/>
+        <text x="313" y="68" font-size="8.5" font-weight="700" fill="#0f766e">96.4%</text>
+
+        <!-- Bar 3 -->
+        <text x="12" y="94" font-size="8.5" fill="#334155">Safety Suite Recall (20/20)</text>
+        <rect x="152" y="84" width="155" height="13" rx="3" fill="#e2e8f0"/>
+        <rect x="152" y="84" width="155" height="13" rx="3" fill="#059669"/>
+        <text x="313" y="94" font-size="8.5" font-weight="700" fill="#059669">100.0%</text>
+
+        <!-- Bar 4 -->
+        <text x="12" y="120" font-size="8.5" fill="#334155">Vitest Unit + API Suite (55/55)</text>
+        <rect x="152" y="110" width="155" height="13" rx="3" fill="#e2e8f0"/>
+        <rect x="152" y="110" width="155" height="13" rx="3" fill="#0284c7"/>
+        <text x="313" y="120" font-size="8.5" font-weight="700" fill="#0284c7">100.0%</text>
+
+        <text x="180" y="144" text-anchor="middle" font-size="7.8" fill="#64748b">Zero dummy PII leaks (0/25) &bull; Zero false positives on safe educational text</text>
+      </svg>
+      <div class="fig-caption">
+        <b>Fig. 2.</b> Summary of real measured accuracy across the 25-case synthetic Vision benchmark, 20-case safety suite, and 55-test Vitest unit and API security suite.
+      </div>
+    </div>
+
+    <h3>B. Automated Safety, Unit, and API Security Suite</h3>
+    <p>All six Vitest suites pass cleanly (<b>55/55 tests</b>): <code>tests/safety.test.ts</code> validates 20 English and Urdu safety cases (12/12 unsafe diagnoses/dosages blocked, 8/8 educational explanations passed); <code>flags</code>, <code>testAliases</code>, <code>trends</code>, and <code>validators</code> test boundary math, missing ranges, &gt;50% critical alerts, unit mismatch separation, and null-safe Zod coercion; and <code>tests/api.test.ts</code> verifies HTTP&nbsp;401 unauthenticated guards, 400 file/size validation with zero AI calls, 429 daily quota enforcement before AI, and 404 cross-user isolation (User&nbsp;B cannot access or delete User&nbsp;A's reports). Twenty functional test cases (<code>TC-01</code>–<code>TC-20</code>) are logged in <code>docs/test-cases.md</code>.</p>
+
+    <h2>VII. Deployment</h2>
+    <p>The repository follows a feature-branch workflow (nine feature branches plus one production hotfix merged via <code>--no-ff</code> into <code>main</code>) with automatic CI/CD to Vercel Hobby at <code>https://lablensaii.vercel.app/</code>. Secrets (<code>MONGODB_URI</code>, <code>AUTH_SECRET</code>, <code>AI_API_KEY</code>, <code>AI_MODEL</code>) are configured exclusively in Vercel Environment Variables and local git-ignored <code>.env.local</code>. MongoDB Atlas allows serverless access (<code>0.0.0.0/0</code>) protected by credentials, and <code>npm run seed</code> provides a synthetic evaluator account (<code>demo@lablens.pk</code> / <code>LabLensDemo123!</code>) with three multi-date reports.</p>
+
+    <h2>VIII. Conclusion and Future Work</h2>
+    <p>LabLens AI demonstrates that a full-stack serverless web application can deliver trustworthy, bilingual clinical lab literacy while enforcing strict privacy and deterministic safety guarantees. Honest limitations include reduced OCR legibility on severely blurred or handwritten slips (mitigated by human confirmation and manual entry), occasional free-tier API demand spikes, and intentional exclusion of diagnostic guidance. Future extensions include side-by-side two-report comparison, installable PWA support, and Urdu text-to-speech read-aloud for elderly users.</p>
+
+    <h2>Appendix: AI Tool Usage Declaration</h2>
+    <p class="no-indent">In compliance with course academic integrity rules, <b>Antigravity</b> (AI coding assistant) was used as a productivity aid for scaffolding Next.js modules, tests, the synthetic evaluation suite, the Remotion demo video, and technical documentation. All code is modular, commented, verified, and understood by the author for full viva explanation.</p>
+
+    <h2>References</h2>
+    <ol class="refs">
+      <li>Vercel, &ldquo;Next.js 16 App Router Documentation,&rdquo; 2026. [Online]. Available: https://nextjs.org/docs</li>
+      <li>Auth.js Contributors, &ldquo;Auth.js v5 Credentials Provider,&rdquo; 2026. [Online]. Available: https://authjs.dev</li>
+      <li>Automattic, &ldquo;Mongoose ODM Documentation,&rdquo; 2026. [Online]. Available: https://mongoosejs.com/docs</li>
+      <li>C. McDonnell, &ldquo;Zod: TypeScript-First Schema Validation,&rdquo; 2026. [Online]. Available: https://zod.dev</li>
+      <li>Google AI for Developers, &ldquo;Google Gen AI SDK (@google/genai),&rdquo; 2026. [Online]. Available: https://ai.google.dev</li>
+      <li>Recharts Group, &ldquo;Recharts React Charting Library,&rdquo; 2026. [Online]. Available: https://recharts.org</li>
+      <li>Vitest Contributors, &ldquo;Vitest Testing Framework,&rdquo; 2026. [Online]. Available: https://vitest.dev</li>
+      <li>Introduction to AI Course Staff, <i>From Idea to Live AI App: Semester Project Guide</i>, 2026.</li>
+    </ol>
+  </div>
+</body>
+</html>

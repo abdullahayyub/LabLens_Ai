@@ -2,6 +2,8 @@
 
 # dependencies
 /node_modules
+/lablens-video/node_modules
+/lablens-video/out
 /.pnp
 .pnp.*
 .yarn/*
